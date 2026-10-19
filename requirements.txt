@@ -1,0 +1,17 @@
+# MEOR-GeneDB — dependencies for the curation pilot
+# verified on Python 3.13 (Windows)
+
+requests>=2.32
+pandas>=2.2
+numpy>=1.26
+
+# sequence handling
+biopython>=1.83
+
+# MSA + HMM profiles (detection models)
+pyfamsa>=0.4
+pyhmmer>=0.11
+
+# reporting (optional, used for figures later)
+# matplotlib>=3.9
+# scipy>=1.13

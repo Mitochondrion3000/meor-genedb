@@ -1,0 +1,9 @@
+# Normalise line endings to LF in the repository for every text file.
+# The project runs on Windows now but the pipeline will move to Linux later.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gz  binary
+*.zip binary
+*.hmm binary
