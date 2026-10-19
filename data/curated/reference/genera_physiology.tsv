@@ -1,0 +1,59 @@
+genus	thermal_class	t_opt_c	t_min_c	t_max_c	salinity_class	nacl_opt_pct	nacl_max_pct	oxygen_class	source	confidence	notes
+Pseudomonas	mesophile	35	4	45	non_halophilic		6	aerobe	Bergey's Manual of Systematics of Archaea and Bacteria; LPSN	medium	
+Burkholderia	mesophile	34	10	42	non_halophilic		4	aerobe	Bergey's Manual; LPSN	medium	
+Paraburkholderia	mesophile	28	10	37	non_halophilic		3	aerobe	Bergey's Manual; LPSN	medium	
+Zestomonas	mesophile	28	10	37	non_halophilic		3	aerobe	LPSN genus description	low	obscure genus, few described species
+Pantoea	mesophile	28	4	40	non_halophilic		5	facultative_anaerobe	Bergey's Manual; LPSN	medium	
+Methylobacterium	mesophile	28	15	37	non_halophilic		3	aerobe	Bergey's Manual; LPSN	medium	
+Brevifollis	mesophile	28	15	35	non_halophilic			aerobe	LPSN genus description	low	Verrucomicrobiota, two described species
+Acrocarpospora	mesophile	28	15	37	non_halophilic			aerobe	LPSN genus description	low	Actinomycetota
+Massilia	mesophile	25	4	37	non_halophilic		3	aerobe	Bergey's Manual; LPSN	medium	
+Noviherbaspirillum	mesophile	28	10	37	non_halophilic		3	aerobe	LPSN genus description	low	Betaproteobacteria
+Bacillus	mesophile	35	10	45	halotolerant		10	facultative_anaerobe	Bergey's Manual; LPSN	medium	genus is physiologically broad
+Paenibacillus	mesophile	32	10	45	non_halophilic		5	facultative_anaerobe	Bergey's Manual; LPSN	medium	
+Lysinibacillus	mesophile	32	10	45	halotolerant		8	aerobe	Bergey's Manual; LPSN	medium	
+Geobacillus	thermophile	60	37	75	non_halophilic		3	aerobe	Bergey's Manual; LPSN	high	
+Anoxybacillus	thermophile	58	35	70	non_halophilic		3	aerobe	Bergey's Manual; LPSN	high	
+Thermoanaerobacter	thermophile	65	40	78	non_halophilic		3	anaerobe	Bergey's Manual; LPSN	high	
+Thermoanaerobacterium	thermophile	60	40	72	non_halophilic		3	anaerobe	Bergey's Manual; LPSN	high	
+Calcicellulosiruptor	thermophile	70	45	80	non_halophilic		3	anaerobe	Bergey's Manual; LPSN	medium	
+Halomonas	moderately_halophilic	32	4	45	moderately_halophilic	5	20	aerobe	Bergey's Manual; LPSN	high	
+Chromohalobacter	moderately_halophilic	32	10	45	moderately_halophilic	8	25	aerobe	Bergey's Manual; LPSN	high	
+Salinicola	moderately_halophilic	32	10	45	moderately_halophilic	8	25	aerobe	Bergey's Manual; LPSN	medium	
+Halobacillus	moderately_halophilic	32	10	45	moderately_halophilic	8	25	aerobe	Bergey's Manual; LPSN	medium	
+Marinobacter	moderately_halophilic	32	10	45	moderately_halophilic	4	20	aerobe	Bergey's Manual; LPSN	high	
+Halanaerobium	mesophile	35	15	45	moderately_halophilic	8	25	anaerobe	Bergey's Manual; LPSN	high	common in oil reservoirs
+Desulfovibrio	mesophile	32	15	40	slightly_halophilic		8	anaerobe	Bergey's Manual; LPSN	high	
+Desulfotomaculum	mesophile	35	20	45	non_halophilic		3	anaerobe	Bergey's Manual; LPSN	medium	genus spans mesophiles and thermophiles
+Thermodesulfobacterium	thermophile	65	45	80	slightly_halophilic		6	anaerobe	Bergey's Manual; LPSN	medium	
+Archaeoglobus	hyperthermophile	80	60	95	moderately_halophilic	5	15	anaerobe	Bergey's Manual; LPSN	medium	
+Thermotoga	hyperthermophile	80	55	90	slightly_halophilic		6	anaerobe	Bergey's Manual; LPSN	high	
+Thermococcus	hyperthermophile	85	60	100	slightly_halophilic		6	anaerobe	Bergey's Manual; LPSN	medium	
+Pyrococcus	hyperthermophile	95	70	105	slightly_halophilic		6	anaerobe	Bergey's Manual; LPSN	medium	
+Petrotoga	thermophile	58	40	70	slightly_halophilic		8	anaerobe	Bergey's Manual; LPSN	medium	
+Deferribacter	thermophile	55	30	70	slightly_halophilic		8	anaerobe	Bergey's Manual; LPSN	low	
+Anaerolinea	mesophile	37	20	45	non_halophilic		3	anaerobe	Bergey's Manual; LPSN	low	
+Clostridium	mesophile	35	10	45	non_halophilic		5	anaerobe	Bergey's Manual; LPSN	medium	genus is physiologically broad
+Acinetobacter	mesophile	33	4	42	non_halophilic		3	aerobe	Bergey's Manual; LPSN	medium	emulsan producer
+Rhodococcus	mesophile	28	4	40	non_halophilic		5	aerobe	Bergey's Manual; LPSN	medium	
+Xanthomonas	mesophile	28	5	37	non_halophilic		3	aerobe	Bergey's Manual; LPSN	medium	xanthan producer
+Serratia	mesophile	33	4	40	non_halophilic		5	facultative_anaerobe	Bergey's Manual; LPSN	medium	serrawettin producer
+Shewanella	psychrotolerant	22	4	40	slightly_halophilic		8	facultative_anaerobe	Bergey's Manual; LPSN	medium	
+Enterobacter	mesophile	33	4	40	non_halophilic		5	facultative_anaerobe	Bergey's Manual; LPSN	medium	
+Klebsiella	mesophile	36	4	42	non_halophilic		5	facultative_anaerobe	Bergey's Manual; LPSN	medium	
+Citrobacter	mesophile	33	4	40	non_halophilic		5	facultative_anaerobe	Bergey's Manual; LPSN	medium	
+Alcaligenes	mesophile	33	4	40	non_halophilic		3	aerobe	Bergey's Manual; LPSN	medium	
+Arthrobacter	mesophile	28	4	35	non_halophilic		5	aerobe	Bergey's Manual; LPSN	medium	
+Microbacterium	mesophile	28	4	37	non_halophilic		5	aerobe	Bergey's Manual; LPSN	medium	
+Corynebacterium	mesophile	33	4	40	non_halophilic		5	facultative_anaerobe	Bergey's Manual; LPSN	medium	
+Streptomyces	mesophile	28	4	40	non_halophilic		5	aerobe	Bergey's Manual; LPSN	medium	
+Zymomonas	mesophile	30	25	37	non_halophilic		2	facultative_anaerobe	Bergey's Manual; LPSN	medium	solvent producer
+Azoarcus	mesophile	30	10	40	non_halophilic		5	aerobe	Bergey's Manual; LPSN	low	
+Thauera	mesophile	30	10	37	non_halophilic		3	aerobe	Bergey's Manual; LPSN	low	
+Methanobacterium	thermophile	55	30	70	non_halophilic		5	anaerobe	Bergey's Manual; LPSN	low	genus spans mesophiles and thermophiles
+Methanosarcina	mesophile	35	15	50	slightly_halophilic		8	anaerobe	Bergey's Manual; LPSN	medium	
+Methanocaldococcus	hyperthermophile	85	60	100	moderately_halophilic	5	15	anaerobe	Bergey's Manual; LPSN	medium	
+Saccharomyces	mesophile	28	4	40	non_halophilic		8	facultative_anaerobe	Bergey's Manual; LPSN	medium	
+Starmerella	mesophile	28	15	35	halotolerant		12	facultative_anaerobe	LPSN genus description	low	sophorolipid producer
+Candida	mesophile	28	4	40	halotolerant		12	facultative_anaerobe	Bergey's Manual; LPSN	low	genus is polyphyletic
+Yarrowia	mesophile	28	4	35	halotolerant		12	facultative_anaerobe	LPSN genus description	low	

@@ -1,0 +1,165 @@
+# =====================================================================
+#  Reservoir-condition vocabulary for MEOR-GeneDB
+# ---------------------------------------------------------------------
+#  Every reference gene is tagged with the conditions its source organism
+#  is adapted to, so the ML core can weigh a hit by whether it is
+#  plausible inside a real oil reservoir.
+#
+#  Three independent axes:
+#      thermal   - growth temperature
+#      salinity  - NaCl optimum / tolerance
+#      oxygen    - relationship to O2
+#
+#  Values are filled by scripts/conditions/annotate_organisms.py from
+#  BacDive (measured per strain) and, where BacDive has no data, from the
+#  curated genus-level fallback table
+#      data/curated/reference/genera_physiology.tsv
+#
+#  This file is the single source of truth for the class boundaries.
+#  Edit here, re-run the annotator, everything downstream follows.
+# =====================================================================
+
+version: "0.1"
+updated: "2026-10-19"
+
+units:
+  temperature: degC
+  salinity: percent_NaCl
+
+# ---------------------------------------------------------------------
+#  Thermal classes
+#  Applied to the optimum growth temperature (Topt). When Topt is
+#  unknown the midpoint of the observed growth range is used instead and
+#  the record is marked as lower confidence.
+# ---------------------------------------------------------------------
+thermal:
+  applied_to: t_opt_c
+  classes:
+    psychrophile:
+      label_ru: психрофил
+      rule: "Topt <= 15"
+      t_opt_max: 15
+    psychrotolerant:
+      label_ru: психротолерант
+      rule: "15 < Topt <= 20"
+      t_opt_min: 15
+      t_opt_max: 20
+    mesophile:
+      label_ru: мезофил
+      rule: "20 < Topt <= 45"
+      t_opt_min: 20
+      t_opt_max: 45
+    thermophile:
+      label_ru: термофил
+      rule: "45 < Topt <= 80"
+      t_opt_min: 45
+      t_opt_max: 80
+    hyperthermophile:
+      label_ru: гипертермофил
+      rule: "Topt > 80"
+      t_opt_min: 80
+  # Fallback class when neither BacDive nor the curated table knows
+  # anything. Always recorded with confidence=low so it is visible.
+  default: mesophile
+
+# ---------------------------------------------------------------------
+#  Salinity classes
+#  Kushner (1978) boundaries, as adopted by BacDive and the halophile
+#  literature. Classified by the NaCl optimum when measured; otherwise
+#  by the highest NaCl concentration that still supported growth.
+#  1 % NaCl ~= 0.17 M
+# ---------------------------------------------------------------------
+salinity:
+  applied_to: nacl_opt_pct   # else nacl_max_pct
+  classes:
+    non_halophilic:
+      label_ru: негалофил
+      rule: "optimum < 1 % NaCl"
+      nacl_opt_max: 1.0
+    slightly_halophilic:
+      label_ru: слабый галофил
+      rule: "1 % <= optimum < 3 % NaCl"
+      nacl_opt_min: 1.0
+      nacl_opt_max: 3.0
+    moderately_halophilic:
+      label_ru: умеренный галофил
+      rule: "3 % <= optimum < 8 % NaCl"
+      nacl_opt_min: 3.0
+      nacl_opt_max: 8.0
+    extremely_halophilic:
+      label_ru: экстремальный галофил
+      rule: "optimum >= 8 % NaCl"
+      nacl_opt_min: 8.0
+    # Grows best without added salt but tolerates a lot of it.
+    # Assigned only when the optimum is below 1 % but growth is
+    # reported at >= 3 % NaCl.
+    halotolerant:
+      label_ru: галотолерант
+      rule: "optimum < 1 % and growth still positive at >= 3 % NaCl"
+  # Highest NaCl (in %) still supporting growth, used to describe the
+  # tolerance envelope independently of the class.
+  tolerance_bands:
+    - {min_pct: 0,  max_pct: 3,   label_ru: пресноводный}
+    - {min_pct: 3,  max_pct: 8,   label_ru: слабосолёный}
+    - {min_pct: 8,  max_pct: 15,  label_ru: солёный}
+    - {min_pct: 15, max_pct: 30,  label_ru: рассольный}
+    - {min_pct: 30, max_pct: null, label_ru: экстремальный рассол}
+  default: non_halophilic
+
+# ---------------------------------------------------------------------
+#  Oxygen classes
+#  `bacdive_values` maps the free-text strings BacDive stores in
+#  "Physiology and metabolism -> oxygen tolerance" onto our classes.
+# ---------------------------------------------------------------------
+oxygen:
+  applied_to: oxygen_class
+  classes:
+    aerobe:
+      label_ru: аэроб
+    microaerophile:
+      label_ru: микроаэрофил
+    facultative_anaerobe:
+      label_ru: факультативный анаэроб
+    aerotolerant_anaerobe:
+      label_ru: аэротолерантный анаэроб
+    anaerobe:
+      label_ru: анаэроб
+  bacdive_values:
+    aerobe: aerobe
+    obligate aerobe: aerobe
+    aerobic: aerobe
+    strictly aerobic: aerobe
+    microaerophile: microaerophile
+    microaerophilic: microaerophile
+    facultative anaerobe: facultative_anaerobe
+    facultatively anaerobic: facultative_anaerobe
+    facultative: facultative_anaerobe
+    aerotolerant anaerobe: aerotolerant_anaerobe
+    anaerobe: anaerobe
+    obligate anaerobe: anaerobe
+    anaerobic: anaerobe
+    strictly anaerobic: anaerobe
+  default: null   # never guess oxygen requirement
+
+# ---------------------------------------------------------------------
+#  Evidence tiers
+#  Ordered from strongest to weakest. The annotator records which tier
+#  produced a given row so a curator can filter by trustworthiness.
+# ---------------------------------------------------------------------
+evidence_tiers:
+  - id: bacdive_species
+    label_ru: BacDive, данные по виду
+    confidence: high
+    description: "Измерения BacDive для штаммов этого вида (>=3 записи с температурой или >=1 с кислородом)."
+  - id: bacdive_genus
+    label_ru: BacDive, данные по роду
+    confidence: medium
+    description: "Для вида данных нет, но они есть для других видов рода."
+  - id: curated_genus_fallback
+    label_ru: курируемая таблица по роду
+    confidence: medium
+    description: "Источник: genera_physiology.tsv, описание рода в Bergey's Manual / LPSN."
+  - id: inferred_default
+    label_ru: значение по умолчанию
+    confidence: low
+    description: "Ничего не найдено, подставлен default из этого файла. Требует проверки куратором."
