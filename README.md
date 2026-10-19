@@ -54,6 +54,9 @@ python scripts/conditions/apply_to_master.py     # переносит теги �
 python scripts/conditions/inspect_organism.py "Pseudomonas aeruginosa"   # ревизия
 ```
 
+> Порядок важен: `07_diagnostics.py` пересоздаёт мастер-таблицу и вместе с ней
+> стирает колонки условий, поэтому `apply_to_master.py` всегда запускается после него.
+
 ## Тегирование пластовых условий
 
 Каждый референсный ген получает тег условий, к которым приспособлен
