@@ -17,11 +17,11 @@ import io
 import pathlib
 import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import _ascii  # noqa: E402
-import _models  # noqa: E402
-
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from scripts.common import ascii_stage as _ascii  # noqa: E402
+from scripts.common import hmm as _models  # noqa: E402
 RAW = ROOT / "data" / "raw"
 SEQDIR = ROOT / "data" / "curated" / "sequences"
 MODELS = ROOT / "models" / "pdm"

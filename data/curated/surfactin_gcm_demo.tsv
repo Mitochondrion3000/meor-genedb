@@ -1,0 +1,5 @@
+proteome	organism	role	uniprot_surfactin_annotations	permissive_distinct	permissive_cluster	strict_distinct	strict_cluster
+bsub168	Bacillus subtilis 168	продуцент (эталон оперона)	5	4	yes	4	yes
+bsiamensis	Bacillus siamensis	независимый геном	0	4	yes	4	yes
+bcer	Bacillus cereus ATCC 14579	не продуцент (свой NRPS-кластер)	0	3	yes	2	no
+k12	Escherichia coli K-12	не продуцент	0	0	no	0	no

@@ -1,0 +1,5 @@
+gene_symbol	n_references	loo_min_bits	loo_median_bits	k12_max_bits	paralogue_max_bits	cutoff_vs_background_bits	cutoff_vs_paralogue_bits	paralogue_separable
+srfAA	10	4819.6	7637.4	445.1	4468.3	2632.3	4644.0	yes
+srfAB	6	4730.5	7363.2	427.7	4764.0	2579.1		no
+srfAC	11	1695.7	2733.8	415.1	2291.0	1055.4		no
+srfAD	13	162.6	479.6	27.3	21.8	94.9	92.2	yes

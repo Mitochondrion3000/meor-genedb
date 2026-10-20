@@ -1,8 +1,8 @@
-"""Shared model-building and search helpers for the MEOR-GeneDB pilot.
+"""Shared MSA / HMM / search helpers.
 
-Keeps HMM/FAMSA plumbing in one place. All easel (pyhmmer) file operations are
-routed through `_ascii` staging because HMMER's C file API cannot open paths
-containing non-ASCII characters on Windows.
+Keeps HMMER plumbing in one place so every gene family is built the same way.
+All easel (pyhmmer) file operations are routed through `ascii_stage` because
+HMMER's C file API cannot open non-ASCII paths on Windows.
 """
 from __future__ import annotations
 
@@ -14,8 +14,11 @@ import pyhmmer.easel as easel
 import pyhmmer.plan7 as plan7
 from pyfamsa import Aligner, Sequence
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import _ascii  # noqa: E402
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.common import ascii_stage as _ascii  # noqa: E402
 
 ALPHABET = easel.Alphabet.amino()
 

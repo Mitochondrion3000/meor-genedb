@@ -1,10 +1,10 @@
-"""Diagnostics for the rhamnolipid pilot + master table generation.
+﻿"""Diagnostics for the rhamnolipid pilot + master table generation.
 
 Investigates:
   - what the background hits actually are (P75736, P77044, P17443, ...)
   - which curated sequence is the weak outlier in leave-one-out for rhlA
 
-Also emits data/curated/meor_genes.tsv - the first draft of the master table.
+Also emits data/curated/rhamnolipid_genes.tsv - the rhamnolipid family table (assembled into the master by scripts/curated/build_master.py).
 
 Run:  python scripts/pilot_rhamnolipid/07_diagnostics.py
 """
@@ -18,11 +18,11 @@ import sys
 
 import requests
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import _ascii  # noqa: E402
-import _models  # noqa: E402
-
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from scripts.common import ascii_stage as _ascii  # noqa: E402
+from scripts.common import hmm as _models  # noqa: E402
 RAW = ROOT / "data" / "raw"
 SEQDIR = ROOT / "data" / "curated" / "sequences"
 MODELS = ROOT / "models" / "pdm"
@@ -118,7 +118,7 @@ def write_master_table(quality: dict[str, float]) -> pathlib.Path:
                 "curation_date": dt.date.today().isoformat(),
                 "confidence": conf,
             })
-    path = CURATED / "meor_genes.tsv"
+    path = CURATED / "rhamnolipid_genes.tsv"
     with path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), delimiter="\t")
         w.writeheader()
@@ -168,3 +168,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

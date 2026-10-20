@@ -4,7 +4,7 @@ pyhmmer / HMMER (easel) use C file APIs that cannot open paths containing
 non-ASCII characters on Windows. Our project lives under a Cyrillic directory
 name, so every easel file operation is staged through an ASCII temp dir.
 
-Also used by other tools with the same limitation.
+Any new code that touches HMMER files must go through these helpers.
 """
 from __future__ import annotations
 

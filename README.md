@@ -20,16 +20,23 @@
 
 ## Статус
 
+**Как проверить любой шаг:** [`docs/HOW-TO-VERIFY.md`](docs/HOW-TO-VERIFY.md) —
+для каждого утверждения указан accession, файл или команда, которая его
+перепроверит.
+
 | Компонент | Статус |
 |---|---|
 | План работ | см. [`docs/PLAN-MEOR-GeneDB.md`](docs/PLAN-MEOR-GeneDB.md) |
-| Пилот: рамнолипиды (БиоПАВ) | **выполнен** — см. [`reports/PILOT-SUMMARY.md`](reports/PILOT-SUMMARY.md) |
-| Тегирование пластовых условий | **выполнено** — `data/curated/organisms.tsv` |
+| Семейство 1: рамнолипиды (БиоПАВ) | **выполнен** — [`reports/PILOT-SUMMARY.md`](reports/PILOT-SUMMARY.md) |
+| Семейство 2: сурфактин (БиоПАВ, NRPS) | **детекция работает**; специфичность — открытый вопрос, [`reports/surfactin_gcm_demo.md`](reports/surfactin_gcm_demo.md) |
+| Мастер-таблица | **87 строк**, 8 генов, тег условий у всех |
+| Тегирование пластовых условий | **выполнено** — `data/curated/organisms.tsv`, 43 организма |
+| Аудит последовательностей | **87/87 CONFIRMED** против живого UniProt |
 | Scope | все 8 классов генов, тег условий обязателен для каждого гена |
 | Формат v0.1 | FASTA + TSV (CLI-детектор — следующий шаг) |
 | Публичность | внутренний продукт (открытый релиз — позже) |
 
-## Быстрый старт пилота
+## Быстрый старт
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -46,16 +53,35 @@ python scripts/pilot_rhamnolipid/05_build_models.py
 
 # 4. валидация и калибровка порогов
 python scripts/pilot_rhamnolipid/06_validate.py
-python scripts/pilot_rhamnolipid/07_diagnostics.py
+python scripts/pilot_rhamnolipid/07_diagnostics.py   # -> rhamnolipid_genes.tsv
 
-# 5. тегирование пластовых условий (BacDive + курируемая таблица родов)
+# 5. семейство сурфактина
+python scripts/family_surfactin/01_fetch_uniprot.py
+python scripts/family_surfactin/02_triage.py
+python scripts/family_surfactin/03_curate_references.py
+python scripts/family_surfactin/04_fetch_proteomes.py
+python scripts/family_surfactin/04b_fetch_extra_proteomes.py
+python scripts/family_surfactin/05_build_models.py
+python scripts/family_surfactin/06_validate.py
+python scripts/family_surfactin/07_calibrate.py
+python scripts/family_surfactin/08_gcm_demo.py
+
+# 6. сборка мастер-таблицы и тегирование пластовых условий
+python scripts/curated/build_master.py
 python scripts/conditions/annotate_organisms.py
 python scripts/conditions/apply_to_master.py     # переносит теги в мастер-таблицу
-python scripts/conditions/inspect_organism.py "Pseudomonas aeruginosa"   # ревизия
+python scripts/conditions/inspect_organism.py "Bacillus subtilis"   # ревизия
+
+# 7. аудит провенанса последовательностей
+python scripts/verify/verify_uniprot.py
 ```
 
-> Порядок важен: `07_diagnostics.py` пересоздаёт мастер-таблицу и вместе с ней
-> стирает колонки условий, поэтому `apply_to_master.py` всегда запускается после него.
+> Порядок важен: семейные скрипты пишут только свои таблицы
+> (`rhamnolipid_genes.tsv`, `surfactin_genes.tsv`). Мастер-таблица
+> `meor_genes.tsv` собирается из них `build_master.py`, а колонки условий
+> заполняются `apply_to_master.py` — поэтому сборку всегда завершают эти две
+> команды. Раньше `07_diagnostics.py` писал мастер напрямую и при повторном
+> запуске стирал бы гены других семейств; это исправлено.
 
 ## Тегирование пластовых условий
 
@@ -93,8 +119,11 @@ config/
   conditions.yaml    словарь пластовых условий (границы классов, evidence-тиры)
 data/raw/            скачанные данные (UniProt, протеомы, литература, BacDive-кэш)
 data/curated/
-  meor_genes.tsv     мастер-таблица генов (включая тег условий)
+  meor_genes.tsv     мастер-таблица (собирается, не редактируется вручную)
+  rhamnolipid_genes.tsv  семейная таблица рамнолипидов
+  surfactin_genes.tsv    семейная таблица сурфактина + провенанс UniProt
   organisms.tsv      физиология организмов-доноров (термо/солёность/кислород)
+  sequence_provenance.tsv  аудит последовательностей против живого UniProt
   reference/
     genera_physiology.tsv  курируемая таблица «род → условия»
   sequences/         курируемые FASTA и выравнивания по семействам
@@ -102,17 +131,21 @@ models/pdm/          HMM-профили (protein domain models)
 literature/          корпус работ из Europe PMC
 reports/             отчёты валидации и диагностики
 scripts/
-  common/            общие модули (клиент BacDive, разбор физиологии)
+  common/            клиент BacDive, разбор физиологии, HMM/MSA-хелперы
   conditions/        тегирование условий
-  pilot_rhamnolipid/ конвейер пилота
-docs/                план работ
+  curated/           сборка мастер-таблицы
+  verify/            аудит провенанса (UniProt)
+  pilot_rhamnolipid/ конвейер семейства 1
+  family_surfactin/  конвейер семейства 2
+docs/                план работ + HOW-TO-VERIFY.md
 ```
 
 ## Ограничение окружения
 
 `pyhmmer`/HMMER (easel) не открывает пути с не-ASCII символами на Windows.
 Каталог проекта содержит кириллицу, поэтому все файловые операции HMMER идут
-через ASCII-стейджинг — см. `scripts/pilot_rhamnolipid/_ascii.py`.
+через ASCII-стейджинг — см. `scripts/common/ascii_stage.py`; общие
+HMM/MSA-хелперы лежат в `scripts/common/hmm.py`.
 
 ## Лицензии
 
